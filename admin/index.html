@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | Clarence Lanaria</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#090B10">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+
+  <!-- Only one of these four views is visible at a time (admin.js decides which) -->
+  <main class="center-card" id="view-loading" aria-live="polite"><p class="muted">Checking your session…</p></main>
+
+  <main class="center-card" id="view-login" hidden>
+    <div class="card">
+      <p class="eyebrow">Private area</p>
+      <h1>Admin sign in</h1>
+      <p class="muted">Sign in with the authorized Google account to manage portfolio content.</p>
+      <button type="button" class="btn btn-primary" id="btn-google">Sign in with Google</button>
+      <p class="form-msg" id="login-msg" role="alert"></p>
+    </div>
+  </main>
+
+  <main class="center-card" id="view-denied" hidden>
+    <div class="card">
+      <p class="eyebrow">Access denied</p>
+      <h1>Not authorized</h1>
+      <p class="muted" id="denied-text">This account does not have admin access.</p>
+      <button type="button" class="btn btn-secondary" id="btn-denied-logout">Sign out</button>
+    </div>
+  </main>
+
+  <div class="admin-shell" id="view-app" hidden>
+    <aside class="admin-side">
+      <a class="logo" href="../index.html" aria-label="View public site">
+        <span class="logo-mark">CL</span><span class="logo-text">Admin</span>
+      </a>
+      <nav aria-label="Admin">
+        <ul class="side-list">
+          <li><a href="#overview" class="is-active" aria-current="page">Overview</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-top">
+        <span class="muted acct" id="acct-email"></span>
+        <a class="btn btn-ghost btn-sm" href="../index.html">View site</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-logout">Log out</button>
+      </header>
+
+      <section class="admin-content" aria-labelledby="ov-title">
+        <h1 id="ov-title">Overview</h1>
+        <p class="muted">Live counts from your database.</p>
+        <div class="stat-grid" id="stats"></div>
+        <p class="form-msg" id="stats-msg" role="alert"></p>
+      </section>
+    </div>
+  </div>
+
+  <!-- supabase-js v2 (official build from jsDelivr), then your public settings, then this page's code -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
