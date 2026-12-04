@@ -44,6 +44,8 @@
       <nav aria-label="Admin">
         <ul class="side-list">
           <li><a href="#overview" class="is-active" aria-current="page">Overview</a></li>
+          <li><a href="#profile">Profile</a></li>
+          <li><a href="#settings">Settings</a></li>
         </ul>
       </nav>
     </aside>
@@ -55,11 +57,51 @@
         <button type="button" class="btn btn-secondary btn-sm" id="btn-logout">Log out</button>
       </header>
 
-      <section class="admin-content" aria-labelledby="ov-title">
+      <section class="admin-content page" id="page-overview" aria-labelledby="ov-title">
         <h1 id="ov-title">Overview</h1>
         <p class="muted">Live counts from your database.</p>
         <div class="stat-grid" id="stats"></div>
         <p class="form-msg" id="stats-msg" role="alert"></p>
+      </section>
+
+      <section class="admin-content page" id="page-profile" aria-labelledby="pf-title" hidden>
+        <h1 id="pf-title">Profile</h1>
+        <p class="muted">Public details shown on your portfolio.</p>
+        <form class="form" id="profile-form" novalidate>
+          <div class="avatar-row">
+            <div class="avatar-preview" id="pf-avatar-box"><img id="pf-preview" alt="Profile picture preview" hidden width="96" height="96"><span id="pf-noimg" class="muted">No photo</span></div>
+            <div>
+              <label for="pf-file">Profile picture</label>
+              <input id="pf-file" type="file" accept="image/jpeg,image/png,image/webp">
+              <p class="hint">JPG, PNG or WebP, up to 2 MB.</p>
+              <button type="button" class="btn btn-ghost btn-sm" id="pf-remove">Remove picture</button>
+            </div>
+          </div>
+          <div class="field"><label for="pf-name">Full name</label><input id="pf-name" type="text" maxlength="80" required></div>
+          <div class="field"><label for="pf-title-in">Professional title</label><input id="pf-title-in" type="text" maxlength="120"></div>
+          <div class="field"><label for="pf-location">Location</label><input id="pf-location" type="text" maxlength="80"></div>
+          <div class="field"><label for="pf-avail">Availability</label><input id="pf-avail" type="text" maxlength="80" placeholder="e.g. Open to opportunities"></div>
+          <div class="field"><label for="pf-bio">Biography</label><textarea id="pf-bio" rows="10" maxlength="3000"></textarea><p class="hint">Separate paragraphs with a blank line.</p></div>
+          <div class="actions"><button type="submit" class="btn btn-primary" id="pf-save">Save profile</button></div>
+          <p class="form-msg" id="pf-msg" role="status"></p>
+        </form>
+      </section>
+
+      <section class="admin-content page" id="page-settings" aria-labelledby="st-title" hidden>
+        <h1 id="st-title">Settings</h1>
+        <p class="muted">Home page headline and which sections are visible to the public.</p>
+        <form class="form" id="settings-form" novalidate>
+          <div class="field"><label for="st-headline">Hero headline</label><input id="st-headline" type="text" maxlength="160"></div>
+          <div class="field"><label for="st-intro">Hero introduction</label><textarea id="st-intro" rows="4" maxlength="400"></textarea></div>
+          <fieldset class="checks"><legend>Show these sections on the public site</legend>
+            <label class="check"><input type="checkbox" id="st-ach"> Achievements</label>
+            <label class="check"><input type="checkbox" id="st-edu"> Education</label>
+            <label class="check"><input type="checkbox" id="st-cert"> Certificates</label>
+            <label class="check"><input type="checkbox" id="st-resume"> Resume</label>
+          </fieldset>
+          <div class="actions"><button type="submit" class="btn btn-primary" id="st-save">Save settings</button></div>
+          <p class="form-msg" id="st-msg" role="status"></p>
+        </form>
       </section>
     </div>
   </div>
@@ -68,5 +110,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="../js/config.js"></script>
   <script src="admin.js"></script>
+  <script src="pages-site.js"></script>
 </body>
 </html>

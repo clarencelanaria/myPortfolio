@@ -28,6 +28,7 @@
     return;
   }
   const db = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
+  window.AdminApp = { db }; // shared with the page files (pages-site.js)
 
   /* ---------- 2. Decide which view to show ---------- */
   async function route(session) {
@@ -49,7 +50,7 @@
     }
     $('acct-email').textContent = session.user.email || '';
     show('app');
-    loadStats();
+    render();
   }
 
   // supabase-js tells us when someone signs in or out. We wait one tick before
@@ -59,6 +60,28 @@
       setTimeout(() => route(session), 0);
     }
   });
+
+  /* ---------- Router: #overview, #profile, #settings ---------- */
+  const PAGES = ['overview', 'profile', 'settings'];
+
+  const currentPage = () => {
+    const name = window.location.hash.slice(1);
+    return PAGES.includes(name) ? name : 'overview';
+  };
+
+  // Show the page named in the URL hash, highlight its menu link, and load its data.
+  function render() {
+    const name = currentPage();
+    PAGES.forEach((p) => { $('page-' + p).hidden = p !== name; });
+    document.querySelectorAll('.side-list a').forEach((a) => {
+      const on = a.getAttribute('href') === '#' + name;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    const loader = name === 'overview' ? loadStats : (window.AdminPages || {})[name];
+    if (typeof loader === 'function') loader();
+  }
+  window.addEventListener('hashchange', () => { if (!$('view-app').hidden) render(); });
 
   /* ---------- 3. Sign in / log out ---------- */
   $('btn-google').addEventListener('click', async () => {
