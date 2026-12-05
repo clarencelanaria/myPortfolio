@@ -45,6 +45,7 @@
         <ul class="side-list">
           <li><a href="#overview" class="is-active" aria-current="page">Overview</a></li>
           <li><a href="#profile">Profile</a></li>
+          <li><a href="#projects">Projects</a></li>
           <li><a href="#settings">Settings</a></li>
         </ul>
       </nav>
@@ -87,6 +88,71 @@
         </form>
       </section>
 
+      <section class="admin-content page" id="page-projects" aria-labelledby="pj-title" hidden>
+        <!-- LIST VIEW -->
+        <div id="pj-list-view">
+          <h1 id="pj-title">Projects</h1>
+          <p class="muted">Drafts stay private. Only published projects appear on the public site.</p>
+          <div class="toolbar">
+            <input type="search" id="pj-search" placeholder="Search projects" aria-label="Search projects">
+            <select id="pj-filter" aria-label="Filter by status">
+              <option value="all">All</option><option value="published">Published</option><option value="draft">Drafts</option>
+            </select>
+            <button type="button" class="btn btn-primary" id="pj-new">New project</button>
+          </div>
+          <p class="form-msg" id="pj-list-msg" role="status"></p>
+          <ul class="proj-list" id="pj-list"></ul>
+        </div>
+
+        <!-- EDITOR VIEW -->
+        <form class="form wide" id="pj-form" hidden novalidate>
+          <h1 id="pj-form-title">New project</h1>
+          <div class="field"><label for="pj-name">Title</label><input id="pj-name" type="text" maxlength="100" required></div>
+          <div class="field"><label for="pj-slug">Slug (used internally; leave empty to create from the title)</label><input id="pj-slug" type="text" maxlength="60" placeholder="my-project"></div>
+          <div class="field"><label for="pj-status">Status label (optional)</label><input id="pj-status" type="text" maxlength="60" placeholder="e.g. Featured Capstone Project"></div>
+          <div class="field"><label for="pj-short">Short description (shown on the card)</label><textarea id="pj-short" rows="3" maxlength="300"></textarea></div>
+          <div class="field"><label for="pj-overview">Overview</label><textarea id="pj-overview" rows="4" maxlength="2000"></textarea></div>
+          <div class="field"><label for="pj-problem">Problem</label><textarea id="pj-problem" rows="3" maxlength="1500"></textarea></div>
+          <div class="field"><label for="pj-solution">Solution / my implementation</label><textarea id="pj-solution" rows="4" maxlength="2000"></textarea></div>
+          <fieldset class="checks"><legend>Categories (choose at least one)</legend>
+            <label class="check"><input type="checkbox" name="pj-cat" value="iot"> IoT &amp; Hardware</label>
+            <label class="check"><input type="checkbox" name="pj-cat" value="web"> Full-Stack Web</label>
+            <label class="check"><input type="checkbox" name="pj-cat" value="mobile"> Mobile Apps</label>
+          </fieldset>
+          <div class="field"><label for="pj-tech">Technologies (separate with commas)</label><textarea id="pj-tech" rows="2"></textarea></div>
+          <div class="field"><label for="pj-high">Key features / highlights (one per line)</label><textarea id="pj-high" rows="5"></textarea></div>
+          <div class="field"><label for="pj-arch">Architecture steps (one per line, format: Name | Description)</label><textarea id="pj-arch" rows="5" placeholder="Arduino UNO | Reads the sensor data"></textarea></div>
+          <div class="field"><label for="pj-demo">Live demo link (https://)</label><input id="pj-demo" type="text" inputmode="url"></div>
+          <div class="field"><label for="pj-repo">GitHub link (https://)</label><input id="pj-repo" type="text" inputmode="url"></div>
+
+          <div class="field">
+            <label for="pj-thumb-file">Thumbnail</label>
+            <div class="thumb-box"><img id="pj-thumb-img" alt="Thumbnail preview" hidden><span id="pj-thumb-none" class="muted">No thumbnail</span></div>
+            <input id="pj-thumb-file" type="file" accept="image/jpeg,image/png,image/webp">
+            <p class="hint">JPG, PNG or WebP, up to 5 MB. 16:9 works best.</p>
+            <button type="button" class="btn btn-ghost btn-sm" id="pj-thumb-remove">Remove thumbnail</button>
+          </div>
+
+          <div class="field">
+            <label for="pj-shots-file">Screenshots (up to 8)</label>
+            <input id="pj-shots-file" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+            <ul class="shot-list" id="pj-shots"></ul>
+          </div>
+
+          <fieldset class="checks"><legend>Visibility</legend>
+            <label class="check"><input type="checkbox" id="pj-featured"> Featured project</label>
+            <label class="check"><input type="checkbox" id="pj-published"> Published (visible to the public)</label>
+          </fieldset>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" id="pj-save">Save project</button>
+            <button type="button" class="btn btn-secondary" id="pj-cancel">Back to list</button>
+            <button type="button" class="btn btn-ghost danger" id="pj-delete" hidden>Delete project</button>
+          </div>
+          <p class="form-msg" id="pj-msg" role="status"></p>
+        </form>
+      </section>
+
       <section class="admin-content page" id="page-settings" aria-labelledby="st-title" hidden>
         <h1 id="st-title">Settings</h1>
         <p class="muted">Home page headline and which sections are visible to the public.</p>
@@ -111,5 +177,6 @@
   <script src="../js/config.js"></script>
   <script src="admin.js"></script>
   <script src="pages-site.js"></script>
+  <script src="pages-projects.js"></script>
 </body>
 </html>

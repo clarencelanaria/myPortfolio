@@ -62,7 +62,7 @@
   });
 
   /* ---------- Router: #overview, #profile, #settings ---------- */
-  const PAGES = ['overview', 'profile', 'settings'];
+  const PAGES = ['overview', 'profile', 'projects', 'settings'];
 
   const currentPage = () => {
     const name = window.location.hash.slice(1);
