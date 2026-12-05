@@ -67,7 +67,7 @@
       </nav>
 
       <div class="nav-actions">
-        <a class="icon-btn" href="https://github.com/clarencelanaria" target="_blank" rel="noopener noreferrer" aria-label="Clarence Lanaria on GitHub (opens in a new tab)">
+        <a class="icon-btn" data-social="github" href="https://github.com/clarencelanaria" target="_blank" rel="noopener noreferrer" aria-label="Clarence Lanaria on GitHub (opens in a new tab)">
           <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
         </a>
         <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
@@ -84,7 +84,8 @@
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Hello, I'm Clarence Lanaria</p>
+          <img class="avatar" id="hero-avatar" alt="" width="88" height="88" hidden>
+          <p class="eyebrow" id="hero-eyebrow">Hello, I'm Clarence Lanaria</p>
           <h1 id="hero-title">Building software. Connecting systems. Solving real-world problems.</h1>
           <p class="hero-lead">An entry-level Full-Stack, Mobile &amp; IoT Developer focused on building practical applications, cloud-connected systems, and hardware-software integrations.</p>
 
@@ -93,13 +94,17 @@
               <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
             <a class="btn btn-secondary" href="#contact">Get In Touch</a>
-            <a class="btn btn-ghost" href="https://github.com/clarencelanaria" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-ghost" data-social="github" href="https://github.com/clarencelanaria" target="_blank" rel="noopener noreferrer">
               <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
               GitHub<span class="visually-hidden"> (opens in a new tab)</span>
             </a>
+            <a class="btn btn-ghost" data-social="linkedin" href="#" target="_blank" rel="noopener noreferrer" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+              LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
           </div>
 
-          <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to opportunities</p>
+          <p class="status"><span class="status-dot" aria-hidden="true"></span><span id="hero-status">Open to opportunities</span></p>
         </div>
 
         <!-- Original system illustration: five technology layers connected through a central hub -->
@@ -240,7 +245,40 @@
         <p class="visually-hidden" id="filter-status" aria-live="polite"></p>
 
         <!-- Cards are rendered here by js/projects.js -->
-        <div class="project-grid" id="project-grid"></div>
+        <div class="project-grid" id="project-grid"><p class="section-lead">Loading projects…</p></div>
+      </div>
+    </section>
+
+    <!-- ============ ACHIEVEMENTS / EDUCATION / CERTIFICATES / RESUME (shown only when they have content) ============ -->
+    <section class="section" id="achievements" aria-labelledby="ach-title" hidden>
+      <div class="container">
+        <header class="section-head reveal"><p class="eyebrow">Achievements</p><h2 id="ach-title">Milestones along the way.</h2></header>
+        <ul class="info-grid" id="achievements-list"></ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="education" aria-labelledby="edu-title" hidden>
+      <div class="container">
+        <header class="section-head reveal"><p class="eyebrow">Education</p><h2 id="edu-title">Where I've studied.</h2></header>
+        <ul class="info-grid" id="education-list"></ul>
+      </div>
+    </section>
+
+    <section class="section" id="certificates" aria-labelledby="cert-title" hidden>
+      <div class="container">
+        <header class="section-head reveal"><p class="eyebrow">Certificates</p><h2 id="cert-title">Credentials and training.</h2></header>
+        <ul class="info-grid" id="certificates-list"></ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="resume" aria-labelledby="resume-title" hidden>
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Resume</p><h2 id="resume-title">Want the full picture?</h2>
+          <p class="section-lead">Open my resume as a PDF.</p>
+        </header>
+        <a class="btn btn-primary" id="resume-link" href="#" target="_blank" rel="noopener noreferrer">Open resume (PDF)<span class="visually-hidden"> (opens in a new tab)</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
       </div>
     </section>
 
@@ -282,7 +320,7 @@
         -->
         <ul class="contact-list reveal" id="contact-list">
           <li>
-            <a class="contact-item" href="https://github.com/clarencelanaria" target="_blank" rel="noopener noreferrer">
+            <a class="contact-item" data-social="github" href="https://github.com/clarencelanaria" target="_blank" rel="noopener noreferrer">
               <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
               <span>GitHub</span><small>github.com/clarencelanaria</small>
               <span class="visually-hidden">(opens in a new tab)</span>
@@ -321,10 +359,10 @@
         <p class="footer-muted">&copy; <span id="year">2026</span> Clarence Lanaria. All rights reserved.</p>
       </div>
       <div class="footer-actions">
-        <a class="icon-btn" href="https://github.com/clarencelanaria" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
+        <a class="icon-btn" data-social="github" href="https://github.com/clarencelanaria" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
           <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
         </a>
-        <a class="btn btn-ghost btn-sm" href="admin/">Admin</a>
+        <a class="btn btn-ghost btn-sm" id="admin-link" href="admin/" hidden>Admin</a>
         <a class="btn btn-secondary btn-sm" href="#home">Back to top
           <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>
         </a>
@@ -343,8 +381,11 @@
     </div>
   </div>
 
-  <!-- Load order matters: projects.js exposes the modal hook that architecture.js plugs into -->
+  <!-- Load order matters: architecture.js defines window.PortfolioArch, which projects.js calls when the LaundryMatic case study opens -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+  <script src="js/config.js" defer></script>
   <script src="js/architecture.js" defer></script>
+  <script src="js/site-data.js" defer></script>
   <script src="js/projects.js" defer></script>
   <script src="js/terminal.js" defer></script>
   <script src="js/main.js" defer></script>

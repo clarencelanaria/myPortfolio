@@ -367,3 +367,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .js .reveal { opacity: 1; transform: none; }
   .sys-flow { display: none; }
 }
+
+/* ---------- 13. Database-driven content ---------- */
+.avatar { display: block; width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-color); margin-bottom: 1.1rem; }
+.info-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .info-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .info-grid { grid-template-columns: repeat(3, 1fr); } }
+.info-card { padding: 1.25rem; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); }
+.info-card h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+.info-card p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 0.5rem; }
+.info-card p.info-meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
+.info-links { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+.info-links a { color: var(--accent-hover); font-size: 0.9rem; }
+.info-links a:hover { color: var(--text-primary); }
+.cert-img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-color); margin-bottom: 0.9rem; display: block; }
+.shots { display: grid; gap: 0.75rem; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .shots { grid-template-columns: repeat(2, 1fr); } }
+.shots img { width: 100%; height: auto; border-radius: var(--radius-sm); border: 1px solid var(--border-color); display: block; }
+.project-status.is-draft { color: #FBBF24; }
+.preview-bar { padding: 0.5rem 1rem; text-align: center; font-size: 0.85rem; background: rgba(251, 191, 36, 0.12); border-bottom: 1px solid rgba(251, 191, 36, 0.35); color: #FDE68A; }
+.preview-bar a { text-decoration: underline; margin-left: 0.4rem; }

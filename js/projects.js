@@ -5,7 +5,7 @@
    3. Filtering
    4. Case-study modal (open, close, Escape, outside click, focus)
    ========================================================== */
-(() => {
+(async () => {
   'use strict';
 
   const GITHUB_URL = 'https://github.com/clarencelanaria';
@@ -16,12 +16,13 @@
     mobile: 'Mobile Apps'
   };
 
-  /* ---------- 1. Project data ----------
+  /* ---------- 1. Fallback project data (live data comes from Supabase) ----------
      To use a real screenshot, set `image` to a path such as
      'assets/images/laundrymatic.png'. While `image` is null, a CSS/SVG
      illustration built from `visualNodes` is shown instead.
      Leave repositoryUrl / demoUrl as null until you have a real link. */
-  const projects = [
+  // Built-in copy: shown only if the database cannot be reached.
+  const FALLBACK_PROJECTS = [
     {
       id: 'laundrymatic',
       number: '01',
@@ -155,7 +156,10 @@
 
   // Fallback illustration: a row of connected labelled boxes, drawn as inline SVG.
   function fallbackVisual(project) {
-    const nodes = project.visualNodes;
+    // Built-in projects list their own labels; database projects use their first technologies.
+    const nodes = (project.visualNodes || project.technologies.slice(0, 4))
+      .map((t) => (t.length > 12 ? t.slice(0, 11) + '…' : t));
+    if (!nodes.length) nodes.push(project.title.slice(0, 12));
     const n = nodes.length;
     const gap = 14;
     const boxW = Math.min(78, (300 - (n - 1) * gap) / n);
@@ -193,6 +197,7 @@
             <span>${esc(categoryText(project))}</span>
           </div>
           <h3 class="project-title">${esc(project.title)}</h3>
+          ${project.draft ? '<p class="project-status is-draft">Draft · only visible to you</p>' : ''}
           ${project.status ? `<p class="project-status">${esc(project.status)}</p>` : ''}
           <p class="project-desc">${esc(project.shortDescription)}</p>
           <ul class="project-tags" aria-label="Technologies">${tags}</ul>
@@ -204,8 +209,22 @@
       </article>`;
   }
 
+  // Use projects from the database when available; otherwise the built-in copy above.
+  let projects = FALLBACK_PROJECTS;
+  const loaded = await (window.PortfolioData ? window.PortfolioData.ready : null);
+  if (loaded && loaded.projects) {
+    projects = loaded.projects.map((p) => {
+      // The interactive LaundryMatic diagram and its accuracy note stay in code, not in the database.
+      const code = FALLBACK_PROJECTS.find((f) => f.id === p.id && f.interactiveArchitecture);
+      return Object.assign({ dataFlow: '', architectureNote: '', interactiveArchitecture: false },
+        p, code ? { dataFlow: code.dataFlow, architectureNote: code.architectureNote, interactiveArchitecture: true } : {});
+    });
+  }
+
   // Render all cards once. Filtering only toggles the `hidden` attribute.
-  grid.innerHTML = projects.map(cardMarkup).join('');
+  grid.innerHTML = projects.length
+    ? projects.map(cardMarkup).join('')
+    : '<p class="section-lead">No projects are published yet.</p>';
 
   /* ---------- 3. Filtering ---------- */
   function applyFilter(filter) {
@@ -281,6 +300,10 @@
 
       <section class="modal-section" aria-labelledby="m-stack"><h3 id="m-stack">Technology stack</h3><ul class="badges">${techList}</ul></section>
       <section class="modal-section" aria-labelledby="m-highlights"><h3 id="m-highlights">Key engineering highlights</h3><ul class="highlight-list">${highlights}</ul></section>
+      ${project.screenshots && project.screenshots.length ? `
+      <section class="modal-section" aria-labelledby="m-shots"><h3 id="m-shots">Screenshots</h3>
+        <div class="shots">${project.screenshots.map((s) => `<img src="${esc(s.url)}" alt="${esc(s.alt)}" loading="lazy" width="640" height="360">`).join('')}</div>
+      </section>` : ''}
       <section class="modal-section" aria-labelledby="m-links"><h3 id="m-links">Links</h3><div class="modal-links">${links.join('')}</div></section>`;
   }
 
