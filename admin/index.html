@@ -46,6 +46,12 @@
           <li><a href="#overview" class="is-active" aria-current="page">Overview</a></li>
           <li><a href="#profile">Profile</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#certificates">Certificates</a></li>
+          <li><a href="#resume">Resume</a></li>
+          <li><a href="#social">Social links</a></li>
           <li><a href="#settings">Settings</a></li>
         </ul>
       </nav>
@@ -153,6 +159,28 @@
         </form>
       </section>
 
+      <!-- These five pages are built by pages-lists.js -->
+      <section class="admin-content page" id="page-skills" hidden></section>
+      <section class="admin-content page" id="page-achievements" hidden></section>
+      <section class="admin-content page" id="page-education" hidden></section>
+      <section class="admin-content page" id="page-certificates" hidden></section>
+      <section class="admin-content page" id="page-social" hidden></section>
+
+      <section class="admin-content page" id="page-resume" aria-labelledby="rs-title" hidden>
+        <h1 id="rs-title">Resume</h1>
+        <p class="muted">Upload a PDF. Visitors can download it from your public site (if "Resume" is switched on in Settings).</p>
+        <div class="form">
+          <p class="hint"><strong>Public file:</strong> anyone with the link can open your resume, so leave out private details such as a home address.</p>
+          <p id="rs-current" class="muted">Loading…</p>
+          <div class="field"><label for="rs-file">New resume (PDF, up to 5 MB)</label><input id="rs-file" type="file" accept="application/pdf"></div>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="rs-upload">Upload resume</button>
+            <button type="button" class="btn btn-ghost danger" id="rs-remove" hidden>Remove resume</button>
+          </div>
+          <p class="form-msg" id="rs-msg" role="status"></p>
+        </div>
+      </section>
+
       <section class="admin-content page" id="page-settings" aria-labelledby="st-title" hidden>
         <h1 id="st-title">Settings</h1>
         <p class="muted">Home page headline and which sections are visible to the public.</p>
@@ -178,5 +206,6 @@
   <script src="admin.js"></script>
   <script src="pages-site.js"></script>
   <script src="pages-projects.js"></script>
+  <script src="pages-lists.js"></script>
 </body>
 </html>
