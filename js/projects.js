@@ -288,7 +288,7 @@
       <section class="modal-section" aria-labelledby="m-arch">
         <h3 id="m-arch">Technical architecture</h3>
         <ol class="arch-list">${archList}</ol>
-        ${project.dataFlow ? `<p class="modal-sub" style="margin-top:1rem">${esc(project.dataFlow)}</p>` : ''}
+        ${project.dataFlow ? `<p class="modal-sub flow">${esc(project.dataFlow)}</p>` : ''}
         ${project.architectureNote ? `<p>${esc(project.architectureNote)}</p>` : ''}
       </section>
 

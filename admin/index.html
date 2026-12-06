@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/admin/admin.css">
 </head>
 <body class="admin">
 
@@ -38,7 +38,7 @@
 
   <div class="admin-shell" id="view-app" hidden>
     <aside class="admin-side">
-      <a class="logo" href="../index.html" aria-label="View public site">
+      <a class="logo" href="/" aria-label="View public site">
         <span class="logo-mark">CL</span><span class="logo-text">Admin</span>
       </a>
       <nav aria-label="Admin">
@@ -60,7 +60,7 @@
     <div class="admin-main">
       <header class="admin-top">
         <span class="muted acct" id="acct-email"></span>
-        <a class="btn btn-ghost btn-sm" href="../index.html">View site</a>
+        <a class="btn btn-ghost btn-sm" href="/">View site</a>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-logout">Log out</button>
       </header>
 
@@ -202,10 +202,10 @@
 
   <!-- supabase-js v2 (official build from jsDelivr), then your public settings, then this page's code -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-  <script src="../js/config.js"></script>
-  <script src="admin.js"></script>
-  <script src="pages-site.js"></script>
-  <script src="pages-projects.js"></script>
-  <script src="pages-lists.js"></script>
+  <script src="/js/config.js"></script>
+  <script src="/admin/admin.js"></script>
+  <script src="/admin/pages-site.js"></script>
+  <script src="/admin/pages-projects.js"></script>
+  <script src="/admin/pages-lists.js"></script>
 </body>
 </html>
