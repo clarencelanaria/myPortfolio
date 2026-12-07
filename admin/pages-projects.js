@@ -238,16 +238,24 @@
   }
 
   /* ----- file pickers: validate, then preview (nothing uploads until Save) ----- */
-  const fileProblem = (file) => (!TYPES[file.type] ? 'Use JPG, PNG or WebP images.' : file.size > MAX_BYTES ? `"${file.name}" is larger than 5 MB.` : '');
+  const MAX_SOURCE_BYTES = 20 * 1024 * 1024; // big phone photos are fine: they are shrunk by cropping
+  const typeProblem = (file) => (!TYPES[file.type] ? 'Use JPG, PNG or WebP images.' : file.size > MAX_SOURCE_BYTES ? `"${file.name}" is too large to open (over 20 MB).` : '');
+  const sizeProblem = (file) => (file.size > MAX_BYTES ? `"${file.name}" is still larger than 5 MB. Crop it instead of using the original.` : '');
 
-  f.thumbFile.addEventListener('change', () => {
+  f.thumbFile.addEventListener('change', async () => {
     const file = f.thumbFile.files[0];
     if (!file) return;
-    const problem = fileProblem(file);
+    f.thumbFile.value = ''; // so choosing the same picture again still opens the cropper
+    const problem = typeProblem(file);
     if (problem) { say(msg, problem); f.thumbFile.value = ''; return; }
+    const res = await window.AdminCrop.crop(file, { aspect: 16 / 9, width: 1280, title: 'Crop thumbnail (16:9)' });
+    if (res.status === 'cancel') { f.thumbFile.value = ''; return; }
+    if (res.status === 'error') { say(msg, res.message); f.thumbFile.value = ''; return; }
+    const tooBig = sizeProblem(res.file);
+    if (tooBig) { say(msg, tooBig); f.thumbFile.value = ''; return; }
     if (thumbObjUrl) URL.revokeObjectURL(thumbObjUrl);
-    thumbFile = file; removeThumb = false;
-    thumbObjUrl = URL.createObjectURL(file);
+    thumbFile = res.file; removeThumb = false;
+    thumbObjUrl = URL.createObjectURL(res.file);
     showThumb(thumbObjUrl);
     say(msg, 'Thumbnail preview. Click "Save project" to apply.');
   });
@@ -259,14 +267,21 @@
     say(msg, 'Thumbnail will be removed when you click "Save project".');
   });
 
-  f.shotsFile.addEventListener('change', () => {
+  // Screenshots: each chosen file opens in the cropper one after another ("Use original" keeps it as is).
+  f.shotsFile.addEventListener('change', async () => {
     const files = Array.from(f.shotsFile.files);
     f.shotsFile.value = '';
     for (const file of files) {
       if (shotRows.length + newShots.length >= MAX_SHOTS) { say(msg, `Maximum ${MAX_SHOTS} screenshots per project.`); break; }
-      const problem = fileProblem(file);
+      const problem = typeProblem(file);
       if (problem) { say(msg, problem); continue; }
-      newShots.push({ file, url: URL.createObjectURL(file) });
+      const res = await window.AdminCrop.crop(file, { aspect: 16 / 9, width: 1600, title: `Crop screenshot: ${file.name}` });
+      if (res.status === 'cancel') continue; // skip this one
+      if (res.status === 'error') { say(msg, res.message); continue; }
+      const tooBig = sizeProblem(res.file);
+      if (tooBig) { say(msg, tooBig); continue; }
+      newShots.push({ file: res.file, url: URL.createObjectURL(res.file) });
+      renderShots();
     }
     renderShots();
   });

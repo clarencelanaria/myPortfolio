@@ -80,7 +80,7 @@
             <div>
               <label for="pf-file">Profile picture</label>
               <input id="pf-file" type="file" accept="image/jpeg,image/png,image/webp">
-              <p class="hint">JPG, PNG or WebP, up to 2 MB.</p>
+              <p class="hint">JPG, PNG or WebP. You can crop it after choosing. The saved picture must be under 2 MB.</p>
               <button type="button" class="btn btn-ghost btn-sm" id="pf-remove">Remove picture</button>
             </div>
           </div>
@@ -135,12 +135,12 @@
             <label for="pj-thumb-file">Thumbnail</label>
             <div class="thumb-box"><img id="pj-thumb-img" alt="Thumbnail preview" hidden><span id="pj-thumb-none" class="muted">No thumbnail</span></div>
             <input id="pj-thumb-file" type="file" accept="image/jpeg,image/png,image/webp">
-            <p class="hint">JPG, PNG or WebP, up to 5 MB. 16:9 works best.</p>
+            <p class="hint">JPG, PNG or WebP. You can crop it (16:9) after choosing. The saved picture must be under 5 MB.</p>
             <button type="button" class="btn btn-ghost btn-sm" id="pj-thumb-remove">Remove thumbnail</button>
           </div>
 
           <div class="field">
-            <label for="pj-shots-file">Screenshots (up to 8)</label>
+            <label for="pj-shots-file">Screenshots (up to 8; you can crop each one)</label>
             <input id="pj-shots-file" type="file" accept="image/jpeg,image/png,image/webp" multiple>
             <ul class="shot-list" id="pj-shots"></ul>
           </div>
@@ -204,6 +204,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="/js/config.js"></script>
   <script src="/admin/admin.js"></script>
+  <script src="/admin/cropper.js"></script>
   <script src="/admin/pages-site.js"></script>
   <script src="/admin/pages-projects.js"></script>
   <script src="/admin/pages-lists.js"></script>

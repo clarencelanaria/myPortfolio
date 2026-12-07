@@ -99,7 +99,11 @@
     }
   });
 
-  const logout = async () => { await db.auth.signOut(); };
+  // After signing out, go to the public site (not back to the sign-in screen).
+  const logout = async () => {
+    await db.auth.signOut();
+    window.location.assign('/');
+  };
   $('btn-logout').addEventListener('click', logout);
   $('btn-denied-logout').addEventListener('click', logout);
 

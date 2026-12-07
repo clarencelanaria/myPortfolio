@@ -154,11 +154,19 @@
       wrap.append(label, fileInput, fileCurrent, fileRemoveBtn);
       form.appendChild(wrap);
 
-      fileInput.addEventListener('change', () => {
-        const file = fileInput.files[0];
+      fileInput.addEventListener('change', async () => {
+        let file = fileInput.files[0];
         if (!file) return;
+        fileInput.value = ''; // so choosing the same file again still works
         if (!cfg.file.types[file.type]) { say(formMsg, 'Unsupported file type.'); fileInput.value = ''; return; }
-        if (file.size > MAX_BYTES) { say(formMsg, 'That file is larger than 5 MB.'); fileInput.value = ''; return; }
+        if (file.size > 20 * 1024 * 1024) { say(formMsg, 'That file is too large to open (over 20 MB).'); fileInput.value = ''; return; }
+        if (file.type !== 'application/pdf') { // images can be cropped; PDFs are used as they are
+          const res = await window.AdminCrop.crop(file, { aspect: 16 / 10, width: 1280, title: 'Crop certificate image' });
+          if (res.status === 'cancel') { fileInput.value = ''; return; }
+          if (res.status === 'error') { say(formMsg, res.message); fileInput.value = ''; return; }
+          file = res.file;
+        }
+        if (file.size > MAX_BYTES) { say(formMsg, 'That file is still larger than 5 MB.'); fileInput.value = ''; return; }
         pickedFile = file; removeFile = false;
         say(formMsg, `"${file.name}" will be uploaded when you click Save.`);
       });

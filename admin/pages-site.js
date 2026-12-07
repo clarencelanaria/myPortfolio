@@ -61,15 +61,24 @@
     say(pf.msg, '');
   }
 
-  // Picking a file: check type and size first, then show a preview (nothing is uploaded yet).
-  pf.file.addEventListener('change', () => {
+  // Picking a file: check the type, open the cropper (square), then preview the result.
+  // Nothing is uploaded until you click Save.
+  const MAX_SOURCE_BYTES = 20 * 1024 * 1024; // big phone photos are fine: they are shrunk by cropping
+  pf.file.addEventListener('change', async () => {
     const file = pf.file.files[0];
     if (!file) return;
+    pf.file.value = ''; // so choosing the same picture again still opens the cropper
     if (!AVATAR_TYPES[file.type]) { say(pf.msg, 'Please choose a JPG, PNG or WebP image.'); pf.file.value = ''; return; }
-    if (file.size > MAX_AVATAR_BYTES) { say(pf.msg, 'That image is larger than 2 MB.'); pf.file.value = ''; return; }
-    pendingFile = file; removeAvatar = false;
+    if (file.size > MAX_SOURCE_BYTES) { say(pf.msg, 'That image is too large to open (over 20 MB).'); pf.file.value = ''; return; }
+
+    const res = await window.AdminCrop.crop(file, { aspect: 1, width: 512, round: true, title: 'Crop profile picture' });
+    if (res.status === 'cancel') { pf.file.value = ''; return; }
+    if (res.status === 'error') { say(pf.msg, res.message); pf.file.value = ''; return; }
+    if (res.file.size > MAX_AVATAR_BYTES) { say(pf.msg, 'The picture is still larger than 2 MB. Crop it instead of using the original.'); pf.file.value = ''; return; }
+
+    pendingFile = res.file; removeAvatar = false;
     setPreview(null);
-    objectUrl = URL.createObjectURL(file);
+    objectUrl = URL.createObjectURL(res.file);
     pf.preview.hidden = false; pf.noimg.hidden = true; pf.preview.src = objectUrl;
     say(pf.msg, 'Preview only. Click "Save profile" to apply.');
   });
