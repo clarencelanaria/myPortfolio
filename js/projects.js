@@ -189,7 +189,7 @@
     const tags = shown.map((t) => `<li>${esc(t)}</li>`).join('') + (extra > 0 ? `<li>+${extra} more</li>` : '');
 
     return `
-      <article class="project-card" data-id="${esc(project.id)}" data-categories="${esc(project.categories.join(' '))}">
+      <article class="project-card" data-id="${esc(project.id)}" data-categories="${esc(project.categories.join(' '))}" data-tech="${esc(project.technologies.join('|').toLowerCase())}">
         <div class="project-visual">${visualMarkup(project)}</div>
         <div class="project-body">
           <div class="project-meta">
@@ -207,6 +207,42 @@
           </button>
         </div>
       </article>`;
+  }
+
+  /* ---------- Hero diagram: click a layer to filter projects ----------
+     A project matches a layer if it has one of the layer's categories OR uses a
+     technology whose name contains one of its keywords. Edit these lists to tune the matching. */
+  const LAYERS = {
+    frontend: { label: 'Frontend', categories: [], keywords: ['html', 'css', 'javascript'] },
+    backend:  { label: 'Backend',  categories: [], keywords: ['node.js', 'php', 'cloud functions'] },
+    cloud:    { label: 'Cloud',    categories: [], keywords: ['firebase', 'supabase', 'cloud'] },
+    mobile:   { label: 'Mobile',   categories: ['mobile'], keywords: ['flutter', 'react native', 'expo', 'dart'] },
+    hardware: { label: 'Hardware', categories: ['iot'], keywords: ['arduino', 'esp32', 'rfid', 'hx711', 'load cell'] }
+  };
+  const layerMatch = (card, layer) => {
+    const cats = card.dataset.categories.split(' ');
+    const techs = (card.dataset.tech || '').split('|');
+    return layer.categories.some((c) => cats.includes(c)) || layer.keywords.some((k) => techs.some((t) => t.includes(k)));
+  };
+
+  let applyLayer = null;    // set once the cards exist
+  let pendingLayer = null;  // a click that arrived before the cards were drawn
+  function chooseLayer(key) {
+    if (applyLayer) applyLayer(key); else pendingLayer = key;
+    const section = document.getElementById('projects');
+    if (section) section.scrollIntoView(); // smooth or instant follows the CSS setting
+  }
+  const heroSvg = document.querySelector('.system-svg');
+  if (heroSvg) {
+    heroSvg.addEventListener('click', (event) => {
+      const node = event.target.closest('[data-layer]');
+      if (node) chooseLayer(node.dataset.layer);
+    });
+    heroSvg.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const node = event.target.closest('[data-layer]');
+      if (node) { event.preventDefault(); chooseLayer(node.dataset.layer); }
+    });
   }
 
   // Use projects from the database when available; otherwise the built-in copy above.
@@ -227,24 +263,45 @@
     : '<p class="section-lead">No projects are published yet.</p>';
 
   /* ---------- 3. Filtering ---------- */
-  function applyFilter(filter) {
+  const layerNote = document.getElementById('layer-note');
+  const layerNoteText = document.getElementById('layer-note-text');
+  const emptyMsg = document.getElementById('project-empty');
+
+  // filter: 'all' | 'iot' | 'web' | 'mobile'.  layerKey (optional) overrides it with a hero layer.
+  function applyFilter(filter, layerKey) {
+    const layer = layerKey ? LAYERS[layerKey] : null;
     let visible = 0;
     grid.querySelectorAll('.project-card').forEach((card) => {
-      const match = filter === 'all' || card.dataset.categories.split(' ').includes(filter);
+      const match = layer ? layerMatch(card, layer) : (filter === 'all' || card.dataset.categories.split(' ').includes(filter));
       card.hidden = !match;
       if (match) visible += 1;
     });
 
     if (filterBar) {
       filterBar.querySelectorAll('.filter-btn').forEach((btn) => {
-        const active = btn.dataset.filter === filter;
+        const active = !layer && btn.dataset.filter === filter; // no category button is active during a layer filter
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-pressed', String(active));
       });
     }
+    if (layerNote) {
+      layerNote.hidden = !layer;
+      if (layer) layerNoteText.textContent = `Showing projects that use ${layer.label.toLowerCase()} technologies.`;
+    }
+    if (emptyMsg) {
+      emptyMsg.hidden = !(layer && visible === 0);
+      if (layer && visible === 0) emptyMsg.textContent = `No projects list ${layer.label.toLowerCase()} technologies yet.`;
+    }
     // Announce the result to screen readers.
-    if (filterStatus) filterStatus.textContent = `Showing ${visible} ${visible === 1 ? 'project' : 'projects'}.`;
+    if (filterStatus) {
+      filterStatus.textContent = layer
+        ? `Showing ${visible} ${visible === 1 ? 'project that uses' : 'projects that use'} ${layer.label.toLowerCase()} technologies.`
+        : `Showing ${visible} ${visible === 1 ? 'project' : 'projects'}.`;
+    }
   }
+
+  const layerClear = document.getElementById('layer-clear');
+  if (layerClear) layerClear.addEventListener('click', () => applyFilter('all'));
 
   if (filterBar) {
     filterBar.addEventListener('click', (event) => {
@@ -375,5 +432,6 @@
     }
   });
 
-  applyFilter('all');
+  applyLayer = (key) => applyFilter('all', key);
+  if (pendingLayer) applyFilter('all', pendingLayer); else applyFilter('all');
 })();

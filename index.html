@@ -109,9 +109,7 @@
 
         <!-- Original system illustration: five technology layers connected through a central hub -->
         <div class="hero-visual">
-          <svg class="system-svg" viewBox="0 0 480 420" role="img" aria-labelledby="sys-title sys-desc">
-            <title id="sys-title">Connected technology layers</title>
-            <desc id="sys-desc">Diagram showing frontend, backend, cloud, mobile, and hardware nodes connected through a central hub.</desc>
+          <svg class="system-svg" viewBox="0 0 480 420" role="group" aria-label="Technology layers. Select one to see the projects that use it.">
 
             <g class="sys-links" fill="none">
               <path d="M240 210 L100 70"/>
@@ -132,22 +130,23 @@
             <circle class="sys-hub" cx="240" cy="210" r="28"/>
             <text class="sys-hub-text" x="240" y="214" text-anchor="middle">CL</text>
 
-            <g class="sys-node" transform="translate(100 70)">
+            <g class="sys-node" transform="translate(100 70)" data-layer="frontend" role="button" tabindex="0" aria-label="Show Frontend projects">
               <rect x="-52" y="-22" width="104" height="44" rx="8"/><text y="5" text-anchor="middle">Frontend</text>
             </g>
-            <g class="sys-node" transform="translate(380 70)">
+            <g class="sys-node" transform="translate(380 70)" data-layer="backend" role="button" tabindex="0" aria-label="Show Backend projects">
               <rect x="-52" y="-22" width="104" height="44" rx="8"/><text y="5" text-anchor="middle">Backend</text>
             </g>
-            <g class="sys-node is-accent" transform="translate(240 40)">
+            <g class="sys-node is-accent" transform="translate(240 40)" data-layer="cloud" role="button" tabindex="0" aria-label="Show Cloud projects">
               <rect x="-44" y="-20" width="88" height="40" rx="8"/><text y="5" text-anchor="middle">Cloud</text>
             </g>
-            <g class="sys-node" transform="translate(90 330)">
+            <g class="sys-node" transform="translate(90 330)" data-layer="mobile" role="button" tabindex="0" aria-label="Show Mobile projects">
               <rect x="-52" y="-22" width="104" height="44" rx="8"/><text y="5" text-anchor="middle">Mobile</text>
             </g>
-            <g class="sys-node" transform="translate(390 330)">
+            <g class="sys-node" transform="translate(390 330)" data-layer="hardware" role="button" tabindex="0" aria-label="Show Hardware projects">
               <rect x="-52" y="-22" width="104" height="44" rx="8"/><text y="5" text-anchor="middle">Hardware</text>
             </g>
           </svg>
+          <p class="hero-hint">Select a layer to see the projects that use it.</p>
         </div>
       </div>
     </section>
@@ -243,6 +242,11 @@
           <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile Apps</button>
         </div>
         <p class="visually-hidden" id="filter-status" aria-live="polite"></p>
+        <p class="layer-note" id="layer-note" hidden>
+          <span id="layer-note-text"></span>
+          <button type="button" class="btn btn-ghost btn-sm" id="layer-clear">Show all projects</button>
+        </p>
+        <p class="section-lead" id="project-empty" hidden></p>
 
         <!-- Cards are rendered here by js/projects.js -->
         <div class="project-grid" id="project-grid"><p class="section-lead">Loading projects…</p></div>
