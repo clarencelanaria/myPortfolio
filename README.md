@@ -1,165 +1,80 @@
 # Clarence Lanaria – Developer Portfolio
 
-A static, single-page portfolio built with HTML, CSS, and vanilla JavaScript.
-No npm, no build step, no frameworks, and no Firebase SDK is needed to run it.
+A static portfolio website (HTML, CSS, vanilla JavaScript) with a private admin dashboard.
+Content is stored in **Supabase** and the site is hosted on **Vercel**. There is no build step.
 
-## File structure
+## How it fits together
+
+| Part                        | What it does                                                                                       |
+| --------------------------- | -------------------------------------------------------------------------------------------------- |
+| `index.html`, `css/`, `js/` | The public website. `js/site-data.js` loads published content from Supabase.                       |
+| `admin/`                    | The private dashboard at `/admin/`. Only your Google account can edit anything.                    |
+| Supabase                    | Database (content), Google sign-in, file storage (images, resume), and the permission rules (RLS). |
+| `vercel.json`               | Security headers and clean URLs for Vercel.                                                        |
+
+Security comes from the **database rules (RLS)**, not from hiding the admin page. The Supabase URL and
+_publishable_ key in `js/config.js` are meant to be public. **Never** put a secret key or `service_role`
+key in this project.
+
+If Supabase is unreachable, the public site still shows its built-in text and projects (a snapshot).
+
+## Folder structure
 
 ```
-clarence-portfolio/
-├── index.html
-├── css/
-│   └── style.css
-├── js/
-│   ├── main.js            navigation, scroll effects, contact settings
-│   ├── projects.js        project data, filtering, case-study modal
-│   ├── terminal.js        command bar
-│   └── architecture.js    interactive LaundryMatic diagram
-├── assets/                (create when needed; see sections 2 and 5)
-│   ├── images/
-│   └── resume.pdf
-└── README.md
+index.html
+vercel.json
+.gitignore
+css/style.css
+js/    config.js  site-data.js  projects.js  architecture.js  terminal.js  main.js
+admin/ index.html admin.css admin.js pages-site.js pages-projects.js pages-lists.js
+assets/images/og-image.png
 ```
 
-## 1. Open it locally
+## Run it on your computer
 
-**Quickest:** double-click `index.html`. It opens in your browser.
+Use VS Code **Live Server** with the _project folder itself_ opened (so `index.html` is at the top).
 
-**Recommended:** serve it so the browser behaves like a real website
-(the email copy button needs a secure context, and `localhost` counts as one).
+- Public site: `http://127.0.0.1:5500/`
+- Admin: `http://127.0.0.1:5500/admin/`
+
+Use the same address every time: `127.0.0.1` and `localhost` keep separate logins.
+
+## Editing your content (admin)
+
+1. Open the **Admin** button in the footer (or go to `/admin/`) and click **Sign in with Google**.
+2. Use the sidebar: Overview, Profile, Projects, Skills, Achievements, Education, Certificates,
+   Resume, Social links, Settings.
+3. Projects start as **drafts**. While you are signed in, the public site shows your drafts with a
+   "Draft" label so you can preview them. Visitors never see drafts.
+4. Click **Publish** when a project (or skill, achievement, etc.) is ready.
+
+## Database setup (already done once)
+
+The SQL files live **outside** this folder (they contain your admin email):
+`001_schema.sql` (tables, permissions, storage) and `002_seed_projects.sql` (your four projects).
+Keep them somewhere safe. For future database changes, add a new numbered file (`003_...sql`) and run it
+in Supabase → SQL Editor.
+
+## Deploy to Vercel
+
+1. Push this folder to your GitHub repository.
+2. In Vercel: **Add New → Project**, import the repository.
+3. Set **Framework Preset** to **Other**. Leave the build command and output directory empty. Click **Deploy**.
+4. Copy your site address (for example `https://your-site.vercel.app`) and add it to:
+   - **Supabase → Authentication → URL Configuration**: set **Site URL**, and add `https://your-site.vercel.app/**` to **Redirect URLs**.
+   - **Google Cloud Console → your OAuth client → Authorized JavaScript origins**: add `https://your-site.vercel.app`.
+5. Open `https://your-site.vercel.app/admin/` and test Google sign-in.
+
+After this, every `git push` to the connected branch redeploys automatically.
+
+## Updating the code later
+
+Change files locally, test with Live Server, then:
 
 ```bash
-cd clarence-portfolio
-python -m http.server 8000
+git add .
+git commit -m "Describe your change"
+git push
 ```
 
-Then visit <http://localhost:8000>. In VS Code, the "Live Server" extension also works.
-
-## 2. Replace project screenshots
-
-Until you add screenshots, each project card shows a small generated illustration.
-
-1. Create the folder `assets/images/` and add your image, for example `laundrymatic.png`.
-   A 16:9 image around 1280 × 720 px works best. Keep files small (under about 300 KB).
-2. Open `js/projects.js`, find the project in the `projects` array, and change:
-
-   ```js
-   image: null,
-   ```
-
-   to
-
-   ```js
-   image: 'assets/images/laundrymatic.png',
-   ```
-
-3. Only set `image` for files that exist. A wrong path shows a broken image.
-
-## 3. Update GitHub and LinkedIn URLs
-
-**GitHub** appears in three places. Search for `github.com/clarencelanaria` and replace it in:
-
-- `index.html` (several links)
-- `js/projects.js` (the `GITHUB_URL` constant at the top)
-- `js/terminal.js` (the `GITHUB_URL` constant at the top)
-
-**LinkedIn:** open `js/main.js` and fill in the `CONFIG` object at the top:
-
-```js
-linkedinUrl: 'https://www.linkedin.com/in/your-name',
-```
-
-The LinkedIn item stays hidden while this is empty.
-
-## 4. Add an email address
-
-In `js/main.js`:
-
-```js
-email: 'you@example.com',
-```
-
-The Email item appears with a "copy" button. If the browser blocks clipboard access,
-the address is shown as selectable text instead.
-
-## 5. Add a resume
-
-1. Put your PDF at `assets/resume.pdf`.
-2. In `js/main.js`, set:
-
-   ```js
-   resumeUrl: 'assets/resume.pdf',
-   ```
-
-The Resume download stays hidden until `resumeUrl` is set.
-
-## 6. Deploy with Firebase Hosting
-
-**Important:** LaundryMatic already uses the Firebase project behind
-`laundrymatic-51608.web.app`. Create a **new** Firebase project (or a new hosting site)
-for the portfolio so you do not overwrite LaundryMatic.
-
-```bash
-npm install -g firebase-tools
-firebase login
-cd clarence-portfolio
-firebase init hosting
-```
-
-Answer the prompts like this:
-
-- Project: choose **Create a new project** (or select your portfolio project)
-- Public directory: `.` (a single dot)
-- Configure as a single-page app: **No**
-- Set up automatic builds with GitHub: **No**
-- "File ./index.html already exists. Overwrite?": **No**
-
-Make sure the generated `firebase.json` looks like this:
-
-```json
-{
-  "hosting": {
-    "public": ".",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "README.md"]
-  }
-}
-```
-
-Then deploy:
-
-```bash
-firebase deploy --only hosting
-```
-
-The command prints your live URL.
-
-## 7. Deploy with GitHub Pages
-
-1. Create a new repository on GitHub, for example `clarence-portfolio`.
-   (Name it `clarencelanaria.github.io` if you want the site at the root address.)
-2. From inside the project folder:
-
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial portfolio"
-   git branch -M main
-   git remote add origin https://github.com/clarencelanaria/clarence-portfolio.git
-   git push -u origin main
-   ```
-
-3. On GitHub open **Settings → Pages**.
-4. Under **Build and deployment**, set **Source** to **Deploy from a branch**,
-   choose branch `main` and folder `/ (root)`, then click **Save**.
-5. Wait a minute or two. The site appears at
-   `https://clarencelanaria.github.io/clarence-portfolio/`.
-
-All file paths in the project are relative, so it works under a sub-path like this.
-
-## Editing content
-
-- **Projects:** edit the `projects` array in `js/projects.js`. Cards, filters, and the
-  case-study modal are generated from it.
-- **LaundryMatic diagram:** edit the `NODES` array in `js/architecture.js`.
-- **Terminal commands:** edit the `COMMANDS` table in `js/terminal.js`.
-- **Colors and fonts:** change the variables in the `:root` block of `css/style.css`.
+Vercel publishes the new version within a minute or so.

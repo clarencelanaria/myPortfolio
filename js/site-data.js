@@ -14,8 +14,9 @@
 (() => {
   'use strict';
 
-  // Set to true if you want the footer "Admin" button visible to every visitor.
-  const SHOW_ADMIN_LINK_TO_EVERYONE = false;
+  // The footer "Admin" button opens the sign-in page (visitors who click it only see a Google sign-in screen).
+  // Set to false to show it only while you are signed in as admin (you would then open /admin/ by typing the address).
+  const SHOW_ADMIN_LINK_TO_EVERYONE = true;
   const TIMEOUT_MS = 6000;
 
   const cfg = window.PORTFOLIO_CONFIG;
@@ -38,6 +39,11 @@
     const [y, m] = s.split('-');
     return m ? `${MONTHS[Number(m) - 1]} ${y}` : y;
   };
+
+  if (!SHOW_ADMIN_LINK_TO_EVERYONE) {
+    const link = document.getElementById('admin-link');
+    if (link) link.hidden = true; // hide right away, even if the database never answers
+  }
 
   /* ---------- Fetch everything ---------- */
   async function fetchAll(client) {
